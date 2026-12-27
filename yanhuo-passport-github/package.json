@@ -1,0 +1,48 @@
+{
+  "name": "yanhuo-passport",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "验货护照 — 为二手手机交易提供可验证的品相与身份证据层",
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c green,cyan \"tsx watch server/index.ts\" \"vite\"",
+    "dev:api": "tsx watch server/index.ts",
+    "dev:web": "vite",
+    "build": "tsc --noEmit && vite build",
+    "start": "cross-env NODE_ENV=production tsx server/index.ts",
+    "test": "node --import tsx --test tests/scoring.test.ts tests/price.test.ts tests/assist.test.ts tests/video.test.ts tests/hardware.test.ts",
+    "typecheck": "tsc --noEmit",
+    "smoke": "node scripts/smoke.mjs",
+    "qa:flow": "node scripts/qa-flow.mjs",
+    "qa:mobile": "node scripts/qa-mobile-flow.mjs",
+    "qa:vision": "node scripts/qa-vision.mjs",
+    "android:usb": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/android-usb.ps1"
+  },
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@zip.js/zip.js": "^2.28.0",
+    "cross-env": "^10.1.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "lucide-react": "^1.94.0",
+    "multer": "^2.5.0",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "tsx": "^4.23.16",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}
